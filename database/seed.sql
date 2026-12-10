@@ -1,0 +1,4 @@
+USE sports_league_db;
+INSERT IGNORE INTO teams(name,coach,home_ground) VALUES('Kigali Stars','John','Kigali Stadium'),('Musanze United','Peter','Ubworoherane Stadium'),('Huye Football Club','David','Huye Stadium'),('Rubavu City','James','Umuganda Stadium');
+INSERT IGNORE INTO leagues(name,season,start_date,end_date) VALUES('Rwanda Premier League','2026','2026-01-01','2026-12-31');
+INSERT INTO matches(league_id,home_team_id,away_team_id,match_date,home_score,away_score) SELECT l.league_id,t1.team_id,t2.team_id,'2026-12-01 15:00:00',2,1 FROM leagues l JOIN teams t1 ON t1.name='Kigali Stars' JOIN teams t2 ON t2.name='Musanze United' WHERE l.name='Rwanda Premier League' AND l.season='2026' AND NOT EXISTS(SELECT 1 FROM matches m WHERE m.league_id=l.league_id AND m.home_team_id=t1.team_id AND m.away_team_id=t2.team_id);

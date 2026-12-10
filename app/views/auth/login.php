@@ -1,0 +1,1 @@
+<?php if($error) echo '<div class="error">'.e($error).'</div>'; ?><form method="post" class="panel form"><?=csrf_field()?><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button>Login</button><p>New user? <a href="index.php?route=register">Create an account</a></p></form>
